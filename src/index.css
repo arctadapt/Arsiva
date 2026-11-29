@@ -114,3 +114,15 @@
   .tag-ayun, .modal-in { animation: none; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Motion tokens and feedback without transforming layout or dialog ancestors. */
+:root{--arsiva-motion-fast:150ms;--arsiva-motion-ease:cubic-bezier(.2,.75,.25,1)}
+@keyframes arsiva-heading-in{from{opacity:.45;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+main h1{animation:arsiva-heading-in .28s var(--arsiva-motion-ease)}
+.btn{transition:background-color var(--arsiva-motion-fast),color var(--arsiva-motion-fast),border-color var(--arsiva-motion-fast),box-shadow var(--arsiva-motion-fast),scale var(--arsiva-motion-fast)}
+.btn:not(:disabled):active{scale:.975}.input{transition:border-color var(--arsiva-motion-fast),box-shadow var(--arsiva-motion-fast)}
+.input:focus{box-shadow:0 0 0 3px rgb(var(--focus)/.12)}
+[role="dialog"][aria-label="Notifikasi terbaru"]{animation:arsiva-heading-in .18s var(--arsiva-motion-ease)}
+@media(hover:hover) and (pointer:fine){.btn:not(:disabled):hover{box-shadow:0 4px 12px rgb(var(--ink)/.09)}}
+}
