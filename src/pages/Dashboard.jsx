@@ -45,11 +45,11 @@ export default function Dashboard() {
         </Link>
       </PageHeader>
 
-      <section className="relative isolate mb-6 min-h-[250px] overflow-hidden rounded-[26px] bg-[#3C3D37] text-[#ECDFCC] sm:min-h-[280px] sm:rounded-[30px]">
-        <img src="/inventory-hero.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <section className="arsiva-dashboard-hero relative isolate mb-6 min-h-[250px] overflow-hidden rounded-[26px] bg-[#3C3D37] text-[#ECDFCC] sm:min-h-[280px] sm:rounded-[30px]">
+        <img src="/inventory-hero.png" alt="" aria-hidden="true" className="arsiva-dashboard-photo absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1E201E]/95 via-[#1E201E]/70 to-[#1E201E]/10" aria-hidden="true" />
         <div className="relative flex min-h-[250px] flex-col justify-between gap-8 p-6 sm:min-h-[280px] sm:p-9 lg:flex-row lg:items-end lg:p-10">
-          <div className="max-w-xl">
+          <div className="arsiva-dashboard-copy max-w-xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ECDFCC]" aria-hidden />
               SMK Prakarya Internasional
@@ -61,7 +61,7 @@ export default function Dashboard() {
               Satu tempat untuk melihat aset, menjaga ketersediaan, dan menata peminjaman harian.
             </p>
           </div>
-          <div className="flex w-full max-w-[220px] items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+          <div className="arsiva-dashboard-stock flex w-full max-w-[220px] items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#ECDFCC] text-[#1E201E]" aria-hidden>
               <PackageCheck className="h-5 w-5" />
             </span>
@@ -81,7 +81,7 @@ export default function Dashboard() {
       )}
 
       {stats.error ? <div className="mb-6"><ErrorState error={stats.error} onRetry={stats.reload} /></div> : (
-        <dl className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <dl className="arsiva-dashboard-stats mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard icon={Clock3} label={admin ? 'Menunggu keputusan' : 'Menunggu persetujuan'} value={s?.menunggu ?? '—'} note="Perlu ditinjau" />
           <StatCard icon={Boxes} label={admin ? 'Sedang dipinjam' : 'Sedang kamu pinjam'} value={s?.dipinjam ?? '—'} note="Peminjaman aktif" />
           <StatCard icon={TrendingUp} label="Terlambat" value={s?.terlambat ?? '—'} note="Perlu tindak lanjut" tone={s?.terlambat > 0 ? 'text-bad' : 'text-ink'} />
