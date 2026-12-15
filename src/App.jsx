@@ -1,16 +1,17 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext.jsx'
 import { isAdmin } from './lib/format.js'
-import Layout from './components/Layout.jsx'
+const Layout = lazy(() => import('./components/Layout.jsx'))
 import AuthPage from './pages/AuthPage.jsx'
-import Dashboard from './pages/Dashboard.jsx'
-import Katalog from './pages/Katalog.jsx'
-import Riwayat from './pages/Riwayat.jsx'
-import Permintaan from './pages/Permintaan.jsx'
-import Kelola from './pages/Kelola.jsx'
-import Notifikasi from './pages/Notifikasi.jsx'
-import Profil from './pages/Profil.jsx'
-import NotFound from './pages/NotFound.jsx'
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'))
+const Katalog = lazy(() => import('./pages/Katalog.jsx'))
+const Riwayat = lazy(() => import('./pages/Riwayat.jsx'))
+const Permintaan = lazy(() => import('./pages/Permintaan.jsx'))
+const Kelola = lazy(() => import('./pages/Kelola.jsx'))
+const Notifikasi = lazy(() => import('./pages/Notifikasi.jsx'))
+const Profil = lazy(() => import('./pages/Profil.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function Splash() {
   return (
@@ -43,6 +44,7 @@ function GuestOnly({ children }) {
 
 export default function App() {
   return (
+    <Suspense fallback={<Splash />}>
     <Routes>
       <Route path="/masuk" element={<GuestOnly><AuthPage mode="login" /></GuestOnly>} />
       <Route path="/daftar" element={<GuestOnly><AuthPage mode="register" /></GuestOnly>} />
@@ -68,5 +70,6 @@ export default function App() {
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
   )
 }

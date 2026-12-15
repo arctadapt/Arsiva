@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /api/
+Disallow: /katalog
+Disallow: /riwayat
+Disallow: /notifikasi
+Disallow: /profil
+Disallow: /permintaan
+Disallow: /kelola

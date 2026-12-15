@@ -1,3 +1,4 @@
+import InventoryHero from '../components/InventoryHero.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, DoorOpen, Minus, Package, Plus, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
@@ -149,7 +150,7 @@ export default function Katalog() {
       </PageHeader>
 
       <section className="relative isolate mb-6 overflow-hidden rounded-[26px] bg-[#3C3D37] text-[#ECDFCC] sm:rounded-[30px]">
-        <img src="/inventory-hero.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-right" />
+        <InventoryHero className="absolute inset-0 h-full w-full object-cover object-right" sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1E201E]/95 via-[#1E201E]/75 to-[#1E201E]/20" aria-hidden="true" />
         <div className="relative flex min-h-[210px] flex-col justify-between gap-7 p-6 sm:min-h-[235px] sm:flex-row sm:items-end sm:p-8">
           <div className="max-w-xl">

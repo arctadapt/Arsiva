@@ -1,3 +1,4 @@
+import InventoryHero from '../components/InventoryHero.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Eye, EyeOff, CircleAlert, PackageCheck } from 'lucide-react'
@@ -31,7 +32,7 @@ export default function AuthPage({ mode }) {
   return (
     <div className="min-h-screen bg-bg lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(460px,0.92fr)]">
       <section className="relative isolate flex min-h-[194px] flex-col justify-between overflow-hidden bg-[#1E201E] text-[#ECDFCC] sm:min-h-[224px] lg:sticky lg:top-0 lg:h-screen lg:min-h-0">
-        <img src="/inventory-hero.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <InventoryHero className="absolute inset-0 h-full w-full object-cover object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-br from-[#1E201E]/85 via-[#1E201E]/60 to-[#697565]/55" aria-hidden="true" />
         <div className="relative flex h-full flex-col justify-between p-5 sm:p-7 lg:p-12">
           <Wordmark />

@@ -1,3 +1,4 @@
+import InventoryHero from '../components/InventoryHero.jsx'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, Boxes, Clock3, PackageCheck, Sparkles, TrendingUp } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
@@ -46,7 +47,7 @@ export default function Dashboard() {
       </PageHeader>
 
       <section className="relative isolate mb-6 min-h-[250px] overflow-hidden rounded-[26px] bg-[#3C3D37] text-[#ECDFCC] sm:min-h-[280px] sm:rounded-[30px]">
-        <img src="/inventory-hero.png" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <InventoryHero className="absolute inset-0 h-full w-full object-cover object-center" sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1E201E]/95 via-[#1E201E]/70 to-[#1E201E]/10" aria-hidden="true" />
         <div className="relative flex min-h-[250px] flex-col justify-between gap-8 p-6 sm:min-h-[280px] sm:p-9 lg:flex-row lg:items-end lg:p-10">
           <div className="max-w-xl">
