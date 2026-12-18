@@ -117,11 +117,6 @@ export default function AuthPage({ mode }) {
               {busy ? <LoaderCircle className="h-5 w-5 motion-safe:animate-spin" aria-hidden /> : <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
             </button>
           </form>
-
-          <p className="mt-6 text-center text-sm text-muted">
-            {isLogin ? 'Belum punya akun? ' : 'Sudah punya akun? '}
-            <Link to={isLogin ? '/daftar' : '/masuk'} className="font-semibold text-primary underline-offset-4 hover:underline">{isLogin ? 'Daftar di sini' : 'Masuk'}</Link>
-          </p>
         </section>
       </main>
     </div>
