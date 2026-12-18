@@ -111,7 +111,7 @@ function AddForm({ tab, onAdded }) {
   return (
     <form onSubmit={submit} className="mb-8 rounded-xl border border-line bg-surface p-5">
       <h2 className="mb-4 text-base font-bold">{barang ? 'Tambah barang' : 'Tambah ruangan'}</h2>
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_6rem_auto] sm:items-end">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1.3fr)_6rem_auto] sm:items-end">
         <div>
           <label htmlFor="add-nama" className="label">{barang ? 'Nama barang' : 'Nama ruangan'}</label>
           <input id="add-nama" className="input" value={nama} onChange={(e) => setNama(e.target.value)} required maxLength={barang ? 255 : 100} />
@@ -166,3 +166,4 @@ export default function Kelola() {
     </>
   )
 }
+

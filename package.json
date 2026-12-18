@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "description": "Arsiva: sistem peminjaman inventaris dan aset sekolah (frontend + API dalam satu proyek, siap deploy ke Vercel).",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "concurrently -k -n web,api -c cyan,yellow \"vite\" \"node --watch server/dev.js\"",
     "dev:web": "vite",
@@ -14,9 +16,12 @@
     "create-admin": "node scripts/create-admin.js"
   },
   "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@gsap/react": "^2.1.2",
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
+    "gsap": "^3.15.1",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.460.0",
     "pg": "^8.13.1",

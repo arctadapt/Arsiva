@@ -4,40 +4,40 @@
 
 /* Token warna. Nilai dalam format "R G B" supaya bisa dipakai dengan opacity di Tailwind. */
 :root {
-  --bg: 236 223 204;
-  --surface: 247 242 231;
-  --sunken: 225 214 195;
-  --ink: 30 32 30;
-  --muted: 105 117 101;
-  --line: 204 194 176;
-  --primary: 60 61 55;
-  --on-primary: 236 223 204;
-  --rail: 30 32 30;
-  --tag: 60 61 55;
-  --tag-ink: 236 223 204;
-  --ok: 105 117 101;
-  --bad: 179 54 43;
-  --warn: 105 117 101;
-  --focus: 60 61 55;
+  --bg: 247 246 240;
+  --surface: 255 254 250;
+  --sunken: 237 239 229;
+  --ink: 31 41 32;
+  --muted: 88 101 88;
+  --line: 217 221 211;
+  --primary: 47 73 52;
+  --on-primary: 255 254 250;
+  --rail: 31 45 34;
+  --tag: 57 76 54;
+  --tag-ink: 255 254 250;
+  --ok: 47 112 66;
+  --bad: 173 49 43;
+  --warn: 130 84 17;
+  --focus: 47 73 52;
   color-scheme: light;
 }
 
 .dark {
-  --bg: 30 32 30;
-  --surface: 60 61 55;
-  --sunken: 47 49 45;
-  --ink: 236 223 204;
-  --muted: 176 183 169;
-  --line: 83 85 77;
-  --primary: 236 223 204;
-  --on-primary: 30 32 30;
-  --rail: 24 25 24;
-  --tag: 60 61 55;
-  --tag-ink: 236 223 204;
-  --ok: 158 179 151;
-  --bad: 244 136 124;
-  --warn: 236 223 204;
-  --focus: 236 223 204;
+  --bg: 22 27 23;
+  --surface: 32 40 33;
+  --sunken: 44 54 45;
+  --ink: 234 239 226;
+  --muted: 174 188 169;
+  --line: 60 74 61;
+  --primary: 192 215 168;
+  --on-primary: 25 38 26;
+  --rail: 18 25 20;
+  --tag: 67 91 60;
+  --tag-ink: 247 250 240;
+  --ok: 162 211 159;
+  --bad: 251 160 151;
+  --warn: 240 202 144;
+  --focus: 192 215 168;
   color-scheme: dark;
 }
 
@@ -46,12 +46,13 @@
   body {
     @apply bg-bg text-ink font-sans antialiased;
     font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
   }
   :focus-visible {
     outline: 2px solid rgb(var(--focus));
     outline-offset: 2px;
   }
-  .rail :focus-visible { outline-color: rgb(var(--tag)); }
+  .rail :focus-visible, .mobile-topbar :focus-visible { outline-color: #c4d2ac; }
   input[type='number'] { -moz-appearance: textfield; appearance: textfield; }
   input[type='number']::-webkit-inner-spin-button,
   input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -60,7 +61,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold
+    @apply inline-flex items-center justify-center gap-2 min-h-10 rounded-xl px-4 py-2.5 text-sm font-semibold
       transition-colors disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary { @apply btn bg-primary text-on-primary hover:brightness-110; }
@@ -69,9 +70,10 @@
   .btn-sm { @apply px-3 py-1.5 text-[13px]; }
 
   .input {
-    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[15px] text-ink
+    @apply w-full min-h-11 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-base text-ink
       placeholder:text-muted/70 transition-colors;
   }
+  .input:focus { outline: none; border-color: rgb(var(--primary)); box-shadow: 0 0 0 3px rgb(var(--primary) / 0.12); }
   .input:hover { border-color: rgb(var(--muted) / 0.6); }
   .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
   .hint { @apply mt-1.5 text-[13px] text-muted; }
@@ -113,4 +115,145 @@
 @media (prefers-reduced-motion: reduce) {
   .tag-ayun, .modal-in { animation: none; }
   * { scroll-behavior: auto !important; }
+}
+
+
+/* Shared surfaces and interaction rhythm */
+.app-shell { min-height: 100dvh; }
+.workspace-content { min-width: 0; }
+.workspace-header { box-shadow: 0 1px 0 rgb(var(--line) / 0.35); }
+.rail { border-right: 1px solid rgb(255 255 255 / 0.06); }
+.nav-item {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.nav-item svg {
+  transition: transform 200ms cubic-bezier(.2,.8,.2,1);
+}
+.nav-item:hover svg { transform: translateX(2px); }
+.nav-item:active svg { transform: scale(.94); }
+.btn {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 160ms ease;
+}
+.btn-primary:not(:disabled):hover { box-shadow: 0 5px 14px rgb(var(--primary) / 0.20); }
+.btn:not(:disabled):active { transform: translateY(1px) scale(.985); }
+.btn-sm { min-height: 34px; }
+.input { transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+.input::placeholder { color: rgb(var(--muted) / .85); }
+.ui-tabs [aria-selected="true"], .auth-tabs [aria-current="page"] {
+  box-shadow: 0 1px 4px rgb(23 42 25 / .1);
+}
+.notification-popover {
+  position: fixed;
+  top: 72px;
+  right: 0.75rem;
+  left: 0.75rem;
+  width: auto;
+  max-width: none;
+  transform-origin: top right;
+}
+@keyframes popover-in {
+  from { opacity: 0; transform: translateY(-5px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.popover-in { animation: popover-in 180ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes veil { from { opacity: 0; } to { opacity: 1; } }
+.drawer-shade { animation: veil 180ms ease-out both; }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.modal-in { animation: dialog-in 220ms cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 1024px) {
+  .notification-popover { position: absolute; top: calc(100% + 12px); left: auto; right: 0; width: 21rem; }
+}
+
+/* Public entry: an editorial photographic split with a task-focused form. */
+.auth-shell {
+  display: grid;
+  min-height: 100dvh;
+  background: rgb(var(--bg));
+  padding: 12px;
+  gap: 0;
+}
+.auth-visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #243429;
+  color: white;
+  min-height: 260px;
+}
+.auth-visual-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(16 28 17 / .7), rgb(17 29 19 / .10) 25%, rgb(17 29 19 / .60) 52%, rgb(17 29 19 / .94) 100%),
+    linear-gradient(90deg, rgb(17 29 19 / .20), transparent);
+}
+.auth-visual-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  padding: 20px;
+  gap: 38px;
+}
+.auth-story { max-width: 620px; }
+.auth-story h2 {
+  font-size: clamp(2rem, 4.3vw, 4.5rem);
+  line-height: 1.01;
+  letter-spacing: -.047em;
+  font-weight: 600;
+}
+.auth-story p {
+  font-size: 15px;
+  max-width: 29rem;
+  color: rgb(255 255 255 / .87);
+  margin-top: 12px;
+  line-height: 1.55;
+}
+.auth-school { display: none; }
+.auth-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 12px 24px;
+  min-width: 0;
+}
+.auth-form { width: 100%; max-width: 440px; }
+.auth-form .input { min-height: 49px; }
+.auth-form .label { font-weight: 500; }
+.auth-form form { min-width: 0; }
+@media (min-width: 640px) {
+  .auth-shell { padding: 16px; }
+  .auth-visual-content { padding: 28px; }
+  .auth-main { padding: 40px 32px; }
+}
+@media (min-width: 1024px) {
+  .auth-shell {
+    grid-template-columns: minmax(0, 1.12fr) minmax(420px, 0.88fr);
+    min-height: 100dvh;
+    padding: 16px;
+    gap: 24px;
+  }
+  .auth-visual { position: sticky; top: 16px; height: calc(100dvh - 32px); min-height: 490px; border-radius: 26px; }
+  .auth-visual-content { padding: clamp(30px, 4vw, 64px); }
+  .auth-visual-shade { background: linear-gradient(180deg, rgb(16 28 17 / .65), transparent 35%, rgb(17 29 19 / .96) 100%); }
+  .auth-story p { font-size: 17px; max-width: 30rem; margin-top: 22px; }
+  .auth-school { display: flex; align-items: center; gap: 12px; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .22); font-size: 13px; color: rgb(255 255 255 / .92); }
+  .auth-main { padding: 32px clamp(24px, 4vw, 60px); }
+}
+@media (max-width: 380px) {
+  .mobile-topbar .h-10 { height: 36px; width: 36px; }
+  .auth-main { padding-inline: 6px; }
+  .auth-visual-content { padding: 16px; }
+  .auth-story h2 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-in, .drawer-shade, .popover-in { animation: none !important; }
+  .btn, .nav-item, .nav-item svg, .rail, .input, .ui-tabs button, .workspace-content * {
+    transition-duration: 0.01ms !important;
+  }
+  .btn:not(:disabled):active, .nav-item:hover svg, .nav-item:active svg { transform: none; }
 }

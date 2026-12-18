@@ -1,12 +1,15 @@
 import InventoryHero from '../components/InventoryHero.jsx'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Eye, EyeOff, CircleAlert, PackageCheck } from 'lucide-react'
+import { Eye, EyeOff, CircleAlert, ArrowRight, LoaderCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
+import { useAuthMotion } from '../components/Motion.jsx'
 import { Wordmark } from '../components/Brand.jsx'
 
 export default function AuthPage({ mode }) {
   const isLogin = mode === 'login'
+  const root = useRef(null)
+  useAuthMotion(root, mode)
   const { login, register } = useAuth()
   const [nama, setNama] = useState('')
   const [kelas, setKelas] = useState('')
@@ -30,34 +33,28 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <div className="min-h-screen bg-bg lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(460px,0.92fr)]">
-      <section className="relative isolate flex min-h-[194px] flex-col justify-between overflow-hidden bg-[#1E201E] text-[#ECDFCC] sm:min-h-[224px] lg:sticky lg:top-0 lg:h-screen lg:min-h-0">
-        <InventoryHero className="absolute inset-0 h-full w-full object-cover object-center" priority />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1E201E]/85 via-[#1E201E]/60 to-[#697565]/55" aria-hidden="true" />
-        <div className="relative flex h-full flex-col justify-between p-5 sm:p-7 lg:p-12">
-          <Wordmark />
-          <div className="max-w-xl py-3 sm:py-4 lg:py-0">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">
-              <PackageCheck className="h-3.5 w-3.5" aria-hidden />
-              Sistem inventaris sekolah
-            </span>
-            <h2 className="mt-3 text-[25px] font-semibold leading-[1.08] tracking-[-0.04em] text-white sm:text-[34px] lg:text-[52px]">
-              Catat, pinjam, kembalikan.
-            </h2>
-            <p className="mt-4 hidden max-w-md text-sm leading-relaxed text-white/75 lg:block lg:text-base">
-              Setiap barang dan ruangan punya jejak yang jelas, supaya inventaris sekolah selalu siap digunakan.
-            </p>
-          </div>
-          <div className="hidden items-center gap-3 text-sm text-white/80 lg:flex">
-            <img src="/smk-pi.png" alt="" className="h-10 w-10 rounded-full bg-white p-0.5" />
-            <span>Dipakai di SMK Prakarya Internasional</span>
+    <div ref={root} className="auth-shell">
+      <section className="auth-visual">
+        <div data-auth-image className="absolute inset-0">
+          <InventoryHero className="h-full w-full object-cover object-[62%_center]" priority />
+        </div>
+        <div className="auth-visual-shade" aria-hidden="true" />
+        <div className="auth-visual-content">
+          <Wordmark className="text-white" />
+          <div data-auth-story className="auth-story">
+            <h2>Inventaris rapi.<br />Kegiatan lancar.</h2>
+            <p>Catat, pinjam, dan kembalikan aset sekolah dalam satu tempat.</p>
+            <div className="auth-school">
+              <img src="/smk-pi.png" alt="" className="h-9 w-9 rounded-full bg-white p-0.5" />
+              <span>SMK Prakarya Internasional</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <main className="relative z-10 -mt-8 flex items-start justify-center bg-gradient-to-b from-transparent via-bg/95 to-bg px-4 pb-8 pt-4 sm:-mt-10 sm:px-8 sm:pt-5 lg:mt-0 lg:min-h-screen lg:items-center lg:bg-none lg:px-10 lg:py-12">
-        <section className="w-full max-w-[440px] rounded-[28px] border border-line/70 bg-surface/95 p-6 shadow-[0_20px_70px_rgba(30,32,30,0.12)] backdrop-blur-2xl sm:p-9 lg:p-10">
-          <nav className="mb-7 grid grid-cols-2 rounded-xl bg-sunken p-1" aria-label="Masuk atau daftar">
+      <main className="auth-main">
+        <section data-auth-form className="auth-form">
+          <nav className="auth-tabs mb-8 grid grid-cols-2 rounded-xl bg-sunken p-1" aria-label="Masuk atau daftar">
             <Link to="/masuk" aria-current={isLogin ? 'page' : undefined}
               className={`rounded-lg px-3 py-2.5 text-center text-sm font-semibold transition-colors ${isLogin ? 'bg-surface text-ink shadow-sm' : 'text-muted hover:text-ink'}`}>
               Masuk
@@ -67,9 +64,8 @@ export default function AuthPage({ mode }) {
               Buat akun
             </Link>
           </nav>
-          <div className="mb-8">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">Selamat datang di Arsiva</p>
-            <h1 className="mt-3 text-[30px] font-semibold leading-tight tracking-[-0.035em] sm:text-[34px]">
+          <div className="mb-7">
+            <h1 className="text-[32px] font-semibold leading-tight tracking-[-0.04em] sm:text-[40px]">
               {isLogin ? 'Masuk ke akunmu' : 'Buat akun Arsiva'}
             </h1>
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
@@ -90,7 +86,7 @@ export default function AuthPage({ mode }) {
             <div>
               <label htmlFor="nama" className="label">Nama lengkap</label>
               <input id="nama" className="input rounded-xl" value={nama} onChange={(e) => setNama(e.target.value)}
-                autoComplete="username" required minLength={3} maxLength={100} autoFocus />
+                placeholder="Nama lengkapmu" autoComplete="username" required minLength={3} maxLength={100} />
             </div>
 
             {!isLogin && (
@@ -106,7 +102,7 @@ export default function AuthPage({ mode }) {
               <div className="relative">
                 <input id="password" className="input rounded-xl pr-12" type={show ? 'text' : 'password'} value={password}
                   onChange={(e) => setPassword(e.target.value)} required minLength={isLogin ? 1 : 6} maxLength={72}
-                  autoComplete={isLogin ? 'current-password' : 'new-password'} />
+                  placeholder="Masukkan password" autoComplete={isLogin ? 'current-password' : 'new-password'} />
                 <button type="button" onClick={() => setShow((s) => !s)}
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted hover:text-ink"
                   aria-label={show ? 'Sembunyikan password' : 'Tampilkan password'}>
@@ -116,16 +112,19 @@ export default function AuthPage({ mode }) {
               {!isLogin && <p className="hint">Minimal 6 karakter.</p>}
             </div>
 
-            <button type="submit" className="btn-primary w-full rounded-xl py-3 text-[15px]" disabled={busy}>
+            <button type="submit" className="btn-primary group w-full justify-between rounded-xl py-3.5 text-[15px]" disabled={busy} aria-busy={busy}>
               {busy ? (isLogin ? 'Memeriksa...' : 'Membuat akun...') : isLogin ? 'Masuk' : 'Buat akun'}
+              {busy ? <LoaderCircle className="h-5 w-5 motion-safe:animate-spin" aria-hidden /> : <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
             </button>
           </form>
 
-          <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">
-            {isLogin ? 'Masuk untuk mengajukan peminjaman dan memantau status aset.' : 'Akun yang dibuat dapat langsung digunakan untuk layanan peminjaman sekolah.'}
+          <p className="mt-6 text-center text-sm text-muted">
+            {isLogin ? 'Belum punya akun? ' : 'Sudah punya akun? '}
+            <Link to={isLogin ? '/daftar' : '/masuk'} className="font-semibold text-primary underline-offset-4 hover:underline">{isLogin ? 'Daftar di sini' : 'Masuk'}</Link>
           </p>
         </section>
       </main>
     </div>
   )
 }
+

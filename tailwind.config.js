@@ -22,10 +22,11 @@ export default {
         warn: token('warn'),
       },
       fontFamily: {
-        sans: ['"Schibsted Grotesk"', 'system-ui', 'sans-serif'],
+        sans: ['"Outfit Variable"', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },
   plugins: [],
 }
+

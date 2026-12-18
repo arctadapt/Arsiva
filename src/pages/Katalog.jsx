@@ -1,7 +1,7 @@
 import InventoryHero from '../components/InventoryHero.jsx'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, DoorOpen, Minus, Package, Plus, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { ArrowUpRight, DoorOpen, Minus, Package, Plus, Search, SlidersHorizontal } from 'lucide-react'
 import { api } from '../lib/api.js'
 import { useFetch, refreshCounts } from '../lib/hooks.js'
 import { isAdmin } from '../lib/format.js'
@@ -149,17 +149,13 @@ export default function Katalog() {
         {admin && <Link to="/kelola" className="btn-quiet group">Kelola aset <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></Link>}
       </PageHeader>
 
-      <section className="relative isolate mb-6 overflow-hidden rounded-[26px] bg-[#3C3D37] text-[#ECDFCC] sm:rounded-[30px]">
+      <section data-hero className="relative isolate mb-6 overflow-hidden rounded-[22px] bg-[#263b2b] text-white">
         <InventoryHero className="absolute inset-0 h-full w-full object-cover object-right" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1E201E]/95 via-[#1E201E]/75 to-[#1E201E]/20" aria-hidden="true" />
-        <div className="relative flex min-h-[210px] flex-col justify-between gap-7 p-6 sm:min-h-[235px] sm:flex-row sm:items-end sm:p-8">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#17291c]/95 via-[#17291c]/80 to-[#17291c]/25" aria-hidden="true" />
+        <div className="relative flex min-h-[170px] flex-col justify-between gap-5 p-6 sm:min-h-[190px] sm:flex-row sm:items-end sm:p-8">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden />
-              Koleksi sekolah
-            </span>
-            <h2 className="mt-4 text-[28px] font-semibold leading-tight tracking-[-0.035em] text-white sm:text-[34px]">Cari yang kamu perlukan.</h2>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">Lihat ketersediaan aset sebelum mengajukan peminjaman.</p>
+<h2 className="text-[28px] font-semibold leading-tight tracking-[-0.035em] text-white sm:text-[34px]">Cari yang kamu perlukan.</h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">Lihat ketersediaan aset sebelum mengajukan peminjaman.</p>
           </div>
           <div className="flex gap-2 sm:gap-3">
             <div className="min-w-[92px] rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
@@ -192,7 +188,6 @@ export default function Katalog() {
 
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{tab === 'barang' ? 'Perlengkapan' : 'Ruang sekolah'}</p>
           <h2 className="mt-1 text-xl font-semibold tracking-tight">{tab === 'barang' ? 'Daftar barang' : 'Daftar ruangan'}</h2>
         </div>
         <p className="text-sm text-muted">{source.loading ? 'Memuat…' : `${rows.length} hasil · ${readyCount} tersedia`}</p>
@@ -206,26 +201,30 @@ export default function Katalog() {
           {q || onlyFree ? 'Coba kata kunci lain atau matikan filter.' : admin ? 'Tambahkan yang pertama agar bisa dipinjam.' : 'Admin belum menambahkan data ke katalog.'}
         </EmptyState>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+        <ul className="grid grid-flow-dense gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((r) => {
             const free = tab === 'barang' ? r.stok > 0 : r.tersedia
             return (
-              <li key={r.id} className="group flex min-w-0 flex-col rounded-[24px] border border-line/80 bg-surface p-3.5 shadow-[0_8px_26px_rgba(30,32,30,0.035)] transition-all hover:-translate-y-0.5 hover:border-[#697565]/60 hover:shadow-[0_14px_34px_rgba(30,32,30,0.08)] sm:p-4">
-                <div className="relative grid aspect-[1.65/1] place-items-center overflow-hidden rounded-[18px] bg-sunken">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(105,117,101,0.16),transparent_58%)]" aria-hidden="true" />
-                  <span className="relative grid h-[76px] w-[76px] place-items-center rounded-[24px] border border-line/60 bg-surface/80 text-ink shadow-sm transition-transform group-hover:scale-105" aria-hidden>
-                    <AssetIcon className="h-8 w-8" strokeWidth={1.5} />
+              <li key={r.id} className="group flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-3.5 shadow-[0_8px_26px_rgba(30,32,30,0.035)] transition-[transform,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#697565]/60 hover:shadow-[0_14px_34px_rgba(30,32,30,0.08)] sm:p-4">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-sunken text-primary transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-14 sm:w-14" aria-hidden>
+                    <AssetIcon className="h-6 w-6" strokeWidth={1.6} />
                   </span>
-                  <div className="absolute left-3 top-3"><AssetTag jenis={tab} id={r.id} /></div>
-                  <span className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold ${free ? 'bg-[#1E201E] text-[#ECDFCC]' : 'bg-surface/90 text-muted'}`}>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="break-words text-lg font-semibold leading-tight tracking-tight">{r.nama}</h3>
+                    <p className="mt-1 break-words text-sm text-muted">{r.tipe}</p>
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-sunken/65 px-3 py-2.5">
+                  <AssetTag jenis={tab} id={r.id} />
+                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold ${free ? 'bg-ok/10 text-ok' : 'bg-surface text-muted'}`}>
+                    <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
                     {tab === 'barang' ? (free ? 'Tersedia' : 'Stok habis') : free ? 'Siap digunakan' : 'Sedang dipakai'}
                   </span>
-                  <span className="absolute bottom-3 left-3 rounded-full border border-line/60 bg-surface/85 px-2.5 py-1 text-xs font-medium text-muted backdrop-blur">{r.tipe}</span>
                 </div>
-                <div className="flex flex-1 flex-col px-1 pt-4">
-                  <h3 className="truncate text-lg font-semibold tracking-tight">{r.nama}</h3>
-                  <p className="mt-1 text-sm text-muted">{tab === 'barang' ? `${r.stok} unit tercatat` : free ? 'Ruangan siap untuk digunakan' : 'Ruangan sedang digunakan'}</p>
-                  <button className="btn-primary mt-4 w-full justify-between rounded-xl" disabled={!free} onClick={() => setTarget({ jenis: tab, item: r })}
+                <div className="mt-auto flex flex-col pt-3">
+                  <p className="text-sm text-muted">{tab === 'barang' ? `${r.stok} unit tercatat` : free ? 'Ruangan siap untuk digunakan' : 'Ruangan sedang digunakan'}</p>
+                  <button className="btn-primary mt-4 w-full justify-between rounded-xl text-left" disabled={!free} onClick={() => setTarget({ jenis: tab, item: r })}
                     aria-label={`Ajukan pinjam ${r.nama}`}>
                     Ajukan peminjaman <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </button>
@@ -240,3 +239,4 @@ export default function Katalog() {
     </>
   )
 }
+

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
@@ -33,21 +34,21 @@ export default function Modal({ open, onClose, title, children, footer }) {
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = scrollY
-      previous?.focus?.()
+      previous?.focus?.({ preventScroll: true })
     }
   }, [open])
 
   if (!open) return null
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
-      <div className="absolute inset-0 bg-[rgb(6_28_37/0.6)]" onClick={onClose} aria-hidden />
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center sm:p-4">
+      <div className="drawer-shade absolute inset-0 bg-black/50 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="modal-in relative max-h-[90vh] w-full overflow-y-auto rounded-t-2xl bg-surface shadow-2xl outline-none sm:max-w-md sm:rounded-2xl"
+        className="modal-in relative max-h-[90dvh] w-full overflow-y-auto rounded-t-2xl border border-line bg-surface shadow-2xl outline-none sm:max-w-md sm:rounded-2xl"
       >
         <div className="flex items-start justify-between gap-4 px-6 pt-6">
           <h2 id={titleId} className="text-lg font-bold leading-snug">{title}</h2>
@@ -58,6 +59,7 @@ export default function Modal({ open, onClose, title, children, footer }) {
         <div className="px-6 py-4 text-[15px] leading-relaxed">{children}</div>
         {footer && <div className="flex flex-wrap justify-end gap-2 px-6 pb-6 pt-2">{footer}</div>}
       </div>
-    </div>
+    </div>, document.body
   )
 }
+
