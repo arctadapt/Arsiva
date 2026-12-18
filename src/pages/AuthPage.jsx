@@ -4,15 +4,15 @@ import { Link } from 'react-router-dom'
 import { Eye, EyeOff, CircleAlert, ArrowRight, LoaderCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useAuthMotion } from '../components/Motion.jsx'
+import RegistrationForm from '../components/RegistrationForm.jsx'
 import { Wordmark } from '../components/Brand.jsx'
 
 export default function AuthPage({ mode }) {
   const isLogin = mode === 'login'
   const root = useRef(null)
   useAuthMotion(root, mode)
-  const { login, register } = useAuth()
+  const { login } = useAuth()
   const [nama, setNama] = useState('')
-  const [kelas, setKelas] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const [error, setError] = useState('')
@@ -23,8 +23,7 @@ export default function AuthPage({ mode }) {
     setError('')
     setBusy(true)
     try {
-      if (isLogin) await login(nama, password)
-      else await register(nama, kelas, password)
+      await login(nama, password)
       // Setelah user terisi, GuestOnly di App.jsx otomatis memindahkan ke beranda.
     } catch (err) {
       setError(err.message)
@@ -71,11 +70,11 @@ export default function AuthPage({ mode }) {
             <p className="mt-2 text-[15px] leading-relaxed text-muted">
               {isLogin
                 ? 'Gunakan nama lengkap dan password yang sudah kamu daftarkan.'
-                : 'Akun baru bisa langsung dipakai untuk mengajukan peminjaman.'}
+                : 'Verifikasi email aktifmu sebelum membuat akun.'}
             </p>
           </div>
 
-          <form onSubmit={submit} className="space-y-5" noValidate={false}>
+          {isLogin ? <form onSubmit={submit} className="space-y-5" noValidate={false}>
             {error && (
               <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-bad/30 bg-bad/5 p-3 text-sm">
                 <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-bad" aria-hidden />
@@ -89,37 +88,29 @@ export default function AuthPage({ mode }) {
                 placeholder="Nama lengkapmu" autoComplete="username" required minLength={3} maxLength={100} />
             </div>
 
-            {!isLogin && (
-              <div>
-                <label htmlFor="kelas" className="label">Kelas</label>
-                <input id="kelas" className="input rounded-xl" value={kelas} onChange={(e) => setKelas(e.target.value)}
-                  placeholder="Contoh: XI RPL 2" required maxLength={100} />
-              </div>
-            )}
-
             <div>
               <label htmlFor="password" className="label">Password</label>
               <div className="relative">
                 <input id="password" className="input rounded-xl pr-12" type={show ? 'text' : 'password'} value={password}
-                  onChange={(e) => setPassword(e.target.value)} required minLength={isLogin ? 1 : 6} maxLength={72}
-                  placeholder="Masukkan password" autoComplete={isLogin ? 'current-password' : 'new-password'} />
+                  onChange={(e) => setPassword(e.target.value)} required minLength={1} maxLength={72}
+                  placeholder="Masukkan password" autoComplete="current-password" />
                 <button type="button" onClick={() => setShow((s) => !s)}
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted hover:text-ink"
                   aria-label={show ? 'Sembunyikan password' : 'Tampilkan password'}>
                   {show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
-              {!isLogin && <p className="hint">Minimal 6 karakter.</p>}
             </div>
 
             <button type="submit" className="btn-primary group w-full justify-between rounded-xl py-3.5 text-[15px]" disabled={busy} aria-busy={busy}>
-              {busy ? (isLogin ? 'Memeriksa...' : 'Membuat akun...') : isLogin ? 'Masuk' : 'Buat akun'}
+              {busy ? 'Memeriksa...' : 'Masuk'}
               {busy ? <LoaderCircle className="h-5 w-5 motion-safe:animate-spin" aria-hidden /> : <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />}
             </button>
-          </form>
+          </form> : <RegistrationForm />}
         </section>
       </main>
     </div>
   )
 }
+
 

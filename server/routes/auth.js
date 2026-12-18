@@ -1,10 +1,12 @@
 import { Router } from 'express'
 import bcrypt from 'bcryptjs'
-import { query } from '../db.js'
+import { query, tx } from '../db.js'
 import { HttpError, wrap, text } from '../lib/http.js'
+import { createRegistrationOtp, requestIp } from '../lib/registration-otp.js'
 import { requireAuth, signToken } from '../middleware/auth.js'
 
 const router = Router()
+const registrationOtp = createRegistrationOtp({ query, tx })
 
 const publicUser = (u) => ({
   id: u.id_user,
@@ -30,21 +32,34 @@ async function checkPassword(user, input) {
   return true
 }
 
+router.post('/register/otp', wrap(async (req, res) => {
+  const result = await registrationOtp.issue(req.body.email, requestIp(req))
+  res.status(200).json({ message: 'Kode verifikasi telah dikirim ke emailmu.', ...result })
+}))
+
 router.post('/register', wrap(async (req, res) => {
   const nama = text(req.body.nama_lengkap, 'Nama lengkap', { min: 3, max: 100 })
   const kelas = text(req.body.kelas, 'Kelas', { max: 100 })
   const password = passwordField(req.body.password)
 
-  const dup = await query('SELECT 1 FROM users WHERE LOWER(nama_lengkap) = LOWER($1)', [nama])
-  if (dup.rowCount) {
-    throw new HttpError(409, 'Nama itu sudah terdaftar. Coba masuk, atau tambahkan inisial kelas di belakang namamu.')
-  }
-
-  // Role selalu USER. Admin dibuat lewat `npm run create-admin` atau oleh SUPER ADMIN.
-  const { rows: [user] } = await query(
-    `INSERT INTO users (nama_lengkap, kelas, password, role) VALUES ($1, $2, $3, 'USER') RETURNING *`,
-    [nama, kelas, await bcrypt.hash(password, 10)],
-  )
+  // No user is created until the email challenge is verified on the server.
+  const user = await registrationOtp.verifyAndRegister({
+    email: req.body.email,
+    otp: req.body.otp,
+    ip: requestIp(req),
+    createUser: async (client, email) => {
+      const existingEmail = await client.query('SELECT 1 FROM users WHERE LOWER(email) = $1', [email])
+      if (existingEmail.rowCount) throw new HttpError(409, 'Email ini sudah terdaftar. Silakan masuk.')
+      const dup = await client.query('SELECT 1 FROM users WHERE LOWER(nama_lengkap) = LOWER($1)', [nama])
+      if (dup.rowCount) throw new HttpError(409, 'Nama itu sudah terdaftar. Coba masuk, atau tambahkan inisial kelas di belakang namamu.')
+      const { rows: [created] } = await client.query(
+        `INSERT INTO users (nama_lengkap, kelas, password, role, email, email_verified_at)
+         VALUES ($1, $2, $3, 'USER', $4, NOW()) RETURNING *`,
+        [nama, kelas, await bcrypt.hash(password, 10), email],
+      )
+      return created
+    },
+  })
   res.status(201).json({ token: signToken(user), user: publicUser(user) })
 }))
 
@@ -76,3 +91,4 @@ router.put('/password', requireAuth, wrap(async (req, res) => {
 }))
 
 export default router
+

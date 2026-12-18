@@ -13,7 +13,8 @@
     "dev:api": "node --watch server/dev.js",
     "build": "vite build",
     "preview": "vite preview",
-    "create-admin": "node scripts/create-admin.js"
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",
@@ -30,6 +31,7 @@
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "concurrently": "^9.1.0",

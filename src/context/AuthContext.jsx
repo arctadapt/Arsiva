@@ -23,8 +23,8 @@ export function AuthProvider({ children }) {
     setUser(d.user)
   }, [])
 
-  const register = useCallback(async (nama_lengkap, kelas, password) => {
-    const d = await api.post('/auth/register', { nama_lengkap, kelas, password })
+  const register = useCallback(async ({ nama_lengkap, kelas, password, email, otp }) => {
+    const d = await api.post('/auth/register', { nama_lengkap, kelas, password, email, otp })
     setToken(d.token)
     setUser(d.user)
   }, [])
@@ -34,3 +34,4 @@ export function AuthProvider({ children }) {
   const value = useMemo(() => ({ user, ready, login, register, logout }), [user, ready, login, register, logout])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
+

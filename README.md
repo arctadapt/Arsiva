@@ -124,8 +124,27 @@ Pendaftaran lewat halaman daftar selalu menghasilkan `USER`.
 
 ## Pemeriksaan build
 
-Jalankan `npm run build` untuk membangun frontend. Pada `package.json` yang ditinjau belum tersedia script lint atau test otomatis.
+Jalankan `npm run build` untuk membangun frontend dan `npm test` untuk menjalankan pengujian verifikasi email dengan PostgreSQL in-process (PGlite).
 
 ## Privasi dan keamanan
 
 Jangan menyertakan data siswa, dump database asli, atau kredensial dalam repo maupun demo publik. Gunakan data fiktif untuk demonstrasi dan simpan konfigurasi rahasia di environment variables. Dokumentasi ini bukan hasil audit keamanan menyeluruh.
+
+
+## Verifikasi email pendaftaran
+
+Akun baru harus menyertakan email dan OTP enam digit yang valid. Akun lama
+tanpa email tetap bisa masuk seperti sebelumnya.
+
+1. Terapkan migrasi aditif `db/arsiva-v1.2-email-otp.sql` pada database yang benar (uji di branch terisolasi dahulu).
+2. Siapkan pengirim dengan domain terverifikasi pada Resend. Tambahkan ke environment server:
+   `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, dan `REGISTRATION_OTP_SECRET` (acak independen, minimal 32 karakter).
+3. Deploy ulang. Jangan menaruh kredensial di GitHub atau variabel frontend.
+
+Endpoint publik `POST /api/auth/register/otp` menerima email dan mengirim kode.
+`POST /api/auth/register` hanya membuat akun setelah kode valid dan belum digunakan.
+Kode berlaku 10 menit, dengan cooldown kirim ulang 60 detik dan maksimal lima
+percobaan salah setiap kode. Pembatasan per email, IP, dan global tersimpan di
+Postgres agar berlaku lintas instance. Email yang terverifikasi harus unik.
+OTP membuktikan akses ke kotak masuk, bukan identitas siswa; untuk pembatasan
+pendaftaran pada siswa sebenarnya, pertimbangkan domain sekolah atau persetujuan admin.

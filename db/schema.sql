@@ -7,9 +7,36 @@ CREATE TABLE IF NOT EXISTS users (
   nama_lengkap varchar(100) NOT NULL,
   kelas        varchar(100) NOT NULL,
   password     varchar(255) NOT NULL,
-  role         varchar(50)  NOT NULL DEFAULT 'USER'
+  role         varchar(50)  NOT NULL DEFAULT 'USER',
+  email        varchar(254),
+  email_verified_at timestamptz
 );
 CREATE UNIQUE INDEX IF NOT EXISTS users_nama_unik ON users (LOWER(nama_lengkap));
+
+CREATE UNIQUE INDEX IF NOT EXISTS users_email_unik
+  ON users (LOWER(email)) WHERE email IS NOT NULL;
+
+CREATE TABLE IF NOT EXISTS registration_otp_challenges (
+  email_key text PRIMARY KEY,
+  challenge_id uuid NOT NULL,
+  code_hash text NOT NULL,
+  sent_at timestamptz NOT NULL,
+  expires_at timestamptz NOT NULL,
+  delivered_at timestamptz,
+  consumed_at timestamptz,
+  attempts_left smallint NOT NULL CHECK (attempts_left BETWEEN 0 AND 5)
+);
+CREATE INDEX IF NOT EXISTS registration_otp_expiry_idx
+  ON registration_otp_challenges (expires_at);
+
+CREATE TABLE IF NOT EXISTS registration_otp_limits (
+  rate_key text PRIMARY KEY,
+  hits integer NOT NULL CHECK (hits >= 1),
+  resets_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS registration_rate_expiry_idx
+  ON registration_otp_limits (resets_at);
+
 
 CREATE TABLE IF NOT EXISTS barang (
   id_barang     serial PRIMARY KEY,
@@ -76,3 +103,4 @@ INSERT INTO barang (nama_barang, jumlah_barang, tipe_barang) VALUES
   ('Matras', 2, 'Olahraga'),
   ('Proyektor', 6, 'Elektronik')
 ON CONFLICT (nama_barang) DO NOTHING;
+
